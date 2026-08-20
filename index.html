@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ذبيحة | متجر اللحوم</title>
+
+<style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0
+}
+
+body{
+font-family:Arial,Tahoma,sans-serif;
+background:#f5f5f2;
+color:#202820
+}
+
+button{
+font-family:inherit;
+cursor:pointer;
+border:0
+}
+
+header{
+background:#fff;
+position:sticky;
+top:0;
+z-index:100;
+box-shadow:0 2px 12px #0000000d
+}
+
+.nav{
+max-width:1200px;
+height:70px;
+margin:auto;
+padding:0 20px;
+display:flex;
+align-items:center;
+justify-content:space-between
+}
+
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#205437
+}
+
+.cart-btn{
+background:#205437;
+color:#fff;
+padding:12px 18px;
+border-radius:12px
+}
+
+.cart-count{
+background:#dcb45e;
+color:#111;
+padding:2px 7px;
+border-radius:20px;
+margin-right:5px
+}
+
+.hero{
+max-width:1200px;
+min-height:370px;
+margin:25px auto;
+padding:50px;
+border-radius:28px;
+display:flex;
+align-items:center;
+color:#fff;
+background:
+linear-gradient(90deg,#163b28e8,#2d6749cc),
+url("https://images.unsplash.com/photo-1603048297172-c92544798d5a?auto=format&fit=crop&w=1400&q=80");
+background-size:cover;
+background-position:center
+}
+
+.hero-content{
+max-width:600px
+}
+
+.hero small{
+color:#e4bd67;
+font-size:16px
+}
+
+.hero h1{
+font-size:44px;
+line-height:1.3;
+margin:15px 0
+}
+
+.hero p{
+line-height:1.9;
+color:#e7eee9
+}
+
+.hero button{
+margin-top:25px;
+padding:14px 28px;
+border-radius:12px;
+background:#dcb45e;
+color:#182219;
+font-weight:bold
+}
+
+.categories{
+max-width:1200px;
+margin:20px auto;
+padding:0 20px;
+display:flex;
+gap:10px;
+overflow:auto
+}
+
+.categories button{
+background:#fff;
+padding:11px 20px;
+border-radius:25px;
+white-space:nowrap
+}
+
+.categories button.active,
+.categories button:hover{
+background:#205437;
+color:#fff
+}
+
+main{
+max-width:1200px;
+margin:auto;
+padding:0 20px
+}
+
+section{
+margin:40px 0
+}
+
+.title{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:20px
+}
+
+.title h2{
+font-size:25px
+}
+
+.title span{
+color:#777
+}
+
+.category-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px
+}
+
+.category{
+background:#fff;
+padding:25px;
+text-align:center;
+border-radius:18px;
+box-shadow:0 5px 20px #0000000d;
+transition:.2s
+}
+
+.category:hover{
+transform:translateY(-4px)
+}
+
+.icon{
+font-size:45px;
+margin-bottom:12px
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px
+}
+
+.product{
+background:#fff;
+border-radius:18px;
+overflow:hidden;
+box-shadow:0 5px 20px #0000000d
+}
+
+.product-img{
+height:180px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:65px;
+background:linear-gradient(135deg,#eee,#f7f2e7)
+}
+
+.product-info{
+padding:16px
+}
+
+.product-info h3{
+margin-bottom:10px
+}
+
+.price{
+color:#205437;
+font-weight:bold;
+font-size:19px
+}
+
+.add{
+width:100%;
+margin-top:13px;
+padding:11px;
+background:#205437;
+color:#fff;
+border-radius:10px
+}
+
+.offer{
+background:#205437;
+color:#fff;
+padding:35px;
+border-radius:22px
+}
+
+.offer h2{
+margin:10px 0
+}
+
+.code{
+display:inline-block;
+margin-top:15px;
+background:#dcb45e;
+color:#182219;
+padding:10px 18px;
+border-radius:10px;
+font-weight:bold
+}
+
+.track{
+background:#fff;
+padding:25px;
+border-radius:18px;
+display:flex;
+gap:10px;
+flex-wrap:wrap
+}
+
+.track input{
+flex:1;
+min-width:220px;
+padding:13px;
+border:1px solid #ddd;
+border-radius:10px
+}
+
+.track button{
+padding:13px 25px;
+background:#205437;
+color:#fff;
+border-radius:10px
+}
+
+#result{
+width:100%;
+margin-top:10px
+}
+
+footer{
+margin-top:60px;
+background:#18221b;
+color:#fff;
+text-align:center;
+padding:35px
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:#0008;
+z-index:500;
+display:none
+}
+
+.overlay.show{
+display:block
+}
+
+.cart{
+position:absolute;
+right:0;
+top:0;
+height:100%;
+width:min(430px,100%);
+background:#fff;
+padding:25px;
+overflow:auto
+}
+
+.close{
+background:none;
+font-size:30px;
+float:left
+}
+
+.cart h2{
+margin:10px 0 25px
+}
+
+.item{
+display:flex;
+justify-content:space-between;
+padding:15px 0;
+border-bottom:1px solid #eee
+}
+
+.remove{
+background:none;
+color:#c0392b
+}
+
+.total{
+font-size:21px;
+margin:25px 0
+}
+
+.checkout{
+width:100%;
+padding:14px;
+border-radius:11px;
+background:#205437;
+color:#fff;
+font-weight:bold
+}
+
+@media(max-width:900px){
+
+.products{
+grid-template-columns:repeat(2,1fr)
+}
+
+.category-grid{
+grid-template-columns:repeat(2,1fr)
+}
+
+.hero{
+margin:15px;
+padding:30px
+}
+
+.hero h1{
+font-size:32px
+}
+
+}
+
+@media(max-width:550px){
+
+.nav{
+height:62px
+}
+
+.logo{
+font-size:23px
+}
+
+.hero{
+min-height:310px
+}
+
+.hero h1{
+font-size:28px
+}
+
+.products{
+grid-template-columns:repeat(2,1fr);
+gap:10px
+}
+
+.product-img{
+height:130px;
+font-size:48px
+}
+
+.product-info{
+padding:12px
+}
+
+.product-info h3{
+font-size:15px
+}
+
+.price{
+font-size:16px
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="nav">
+
+<div class="logo">
+ذبيحة
+</div>
+
+<button class="cart-btn" onclick="openCart()">
+🛒 السلة
+<span class="cart-count" id="count">0</span>
+</button>
+
+</div>
+
+</header>
+
+
+<div class="hero">
+
+<div class="hero-content">
+
+<small>جودة تختارها بثقة</small>
+
+<h1>
+ذبائح ولحوم طازجة
+لباب بيتك
+</h1>
+
+<p>
+اطلب ذبيحتك ولحومك المفضلة بسهولة،
+واختر طريقة الاستلام أو التوصيل المناسبة لك.
+</p>
+
+<button onclick="productsScroll()">
+تسوق الآن
+</button>
+
+</div>
+
+</div>
+
+
+<div class="categories">
+
+<button class="active" onclick="filter('الكل',this)">
+الكل
+</button>
+
+<button onclick="filter('ذبائح',this)">
+ذبائح
+</button>
+
+<button onclick="filter('لحوم',this)">
+لحوم
+</button>
+
+<button onclick="filter('دواجن',this)">
+دواجن
+</button>
+
+<button onclick="filter('مستلزمات',this)">
+مستلزمات
+</button>
+
+</div>
+
+
+<main>
+
+
+<section>
+
+<div class="title">
+<h2>الأقسام</h2>
+<span>اختر ما يناسبك</span>
+</div>
+
+<div class="category-grid">
+
+<div class="category" onclick="filter('ذبائح')">
+<div class="icon">🐑</div>
+<b>الذبائح</b>
+</div>
+
+<div class="category" onclick="filter('لحوم')">
+<div class="icon">🥩</div>
+<b>اللحوم</b>
+</div>
+
+<div class="category" onclick="filter('دواجن')">
+<div class="icon">🍗</div>
+<b>الدواجن</b>
+</div>
+
+<div class="category" onclick="filter('مستلزمات')">
+<div class="icon">🧂</div>
+<b>المستلزمات</b>
+</div>
+
+</div>
+
+</section>
+
+
+<section id="productsSection">
+
+<div class="title">
+<h2>الأكثر طلباً</h2>
+<span>منتجات مختارة لك</span>
+</div>
+
+<div class="products" id="products"></div>
+
+</section>
+
+
+<section>
+
+<div class="offer">
+
+<small>🔥 عرض اليوم</small>
+
+<h2>
+خصم 15% على طلبك الأول
+</h2>
+
+<p>
+استخدم كود الخصم عند إتمام الطلب
+</p>
+
+<span class="code">
+FIRST15
+</span>
+
+</div>
+
+</section>
+
+
+<section>
+
+<div class="title">
+<h2>تتبع طلبك</h2>
+</div>
+
+<div class="track">
+
+<input
+id="order"
+placeholder="أدخل رقم الطلب مثال DZ-1024"
+>
+
+<button onclick="trackOrder()">
+تتبع الطلب
+</button>
+
+<p id="result"></p>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+<h3>ذبيحة</h3>
+
+<p style="margin-top:10px;color:#bbb">
+متجر متخصص في الذبائح واللحوم
+</p>
+
+<p style="margin-top:20px;color:#888">
+© 2026 جميع الحقوق محفوظة
+</p>
+
+</footer>
+
+
+<div class="overlay" id="overlay">
+
+<div class="cart">
+
+<button class="close" onclick="closeCart()">×</button>
+
+<h2>سلة المشتريات</h2>
+
+<div id="cartItems"></div>
+
+<div class="total">
+الإجمالي:
+<b id="total">0</b>
+ر.س
+</div>
+
+<button class="checkout" onclick="checkout()">
+إتمام الطلب
+</button>
+
+</div>
+
+</div>
+
+
+<script>
+
+const productsData=[
+
+{
+id:1,
+name:"ذبيحة حري كاملة",
+category:"ذبائح",
+price:1450,
+icon:"🐑"
+},
+
+{
+id:2,
+name:"نصف ذبيحة حري",
+category:"ذبائح",
+price:735,
+icon:"🥩"
+},
+
+{
+id:3,
+name:"كيلو لحم حري",
+category:"لحوم",
+price:68,
+icon:"🥩"
+},
+
+{
+id:4,
+name:"كيلو لحم تيس",
+category:"لحوم",
+price:62,
+icon:"🍖"
+},
+
+{
+id:5,
+name:"دجاج طازج",
+category:"دواجن",
+price:24,
+icon:"🍗"
+},
+
+{
+id:6,
+name:"كبدة طازجة",
+category:"لحوم",
+price:35,
+icon:"🍖"
+},
+
+{
+id:7,
+name:"أرز فاخر 5 كيلو",
+category:"مستلزمات",
+price:42,
+icon:"🍚"
+},
+
+{
+id:8,
+name:"بهارات ذبائح",
+category:"مستلزمات",
+price:18,
+icon:"🧂"
+}
+
+];
+
+let cart=[];
+
+
+function renderProducts(list){
+
+const box=document.getElementById("products");
+
+box.innerHTML="";
+
+list.forEach(p=>{
+
+box.innerHTML+=`
+
+<div class="product">
+
+<div class="product-img">
+${p.icon}
+</div>
+
+<div class="product-info">
+
+<h3>${p.name}</h3>
+
+<div class="price">
+${p.price} ر.س
+</div>
+
+<button
+class="add"
+onclick="add(${p.id})">
+أضف للسلة
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function filter(category,btn){
+
+let list;
+
+if(category==="الكل"){
+list=productsData;
+}else{
+list=productsData.filter(p=>p.category===category);
+}
+
+renderProducts(list);
+
+document
+.querySelectorAll(".categories button")
+.forEach(b=>b.classList.remove("active"));
+
+if(btn){
+btn.classList.add("active");
+}
+
+productsScroll();
+
+}
+
+
+function add(id){
+
+const product=
+productsData.find(p=>p.id===id);
+
+const existing=
+cart.find(p=>p.id===id);
+
+if(existing){
+existing.qty++;
+}else{
+cart.push({
+...product,
+qty:1
+});
+}
+
+updateCart();
+
+openCart();
+
+}
+
+
+function updateCart(){
+
+document.getElementById("count")
+.textContent=
+cart.reduce((a,p)=>a+p.qty,0);
+
+const box=
+document.getElementById("cartItems");
+
+if(cart.length===0){
+
+box.innerHTML="<p>السلة فارغة.</p>";
+
+document.getElementById("total")
+.textContent="0";
+
+return;
+
+}
+
+box.innerHTML="";
+
+let total=0;
+
+cart.forEach(item=>{
+
+total+=item.price*item.qty;
+
+box.innerHTML+=`
+
+<div class="item">
+
+<div>
+<b>${item.name}</b>
+<br>
+<small>
+${item.qty} × ${item.price} ر.س
+</small>
+</div>
+
+<button
+class="remove"
+onclick="removeItem(${item.id})">
+حذف
+</button>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("total")
+.textContent=total;
+
+}
+
+
+function removeItem(id){
+
+cart=cart.filter(p=>p.id!==id);
+
+updateCart();
+
+}
+
+
+function openCart(){
+
+document
+.getElementById("overlay")
+.classList.add("show");
+
+updateCart();
+
+}
+
+
+function closeCart(){
+
+document
+.getElementById("overlay")
+.classList.remove("show");
+
+}
+
+
+function checkout(){
+
+if(cart.length===0){
+
+alert("السلة فارغة");
+
+return;
+
+}
+
+alert(
+"هذه نسخة تجريبية.\n\n" +
+"لاحقاً نربط العنوان والدفع " +
+"وإنشاء الطلب الحقيقي."
+);
+
+}
+
+
+function trackOrder(){
+
+const value=
+document.getElementById("order")
+.value.trim();
+
+const result=
+document.getElementById("result");
+
+if(!value){
+
+result.textContent=
+"⚠️ اكتب رقم الطلب أولاً";
+
+return;
+
+}
+
+result.textContent=
+"🟢 الطلب "+value+
+" — جاري التجهيز والتوصيل";
+
+}
+
+
+function productsScroll(){
+
+document
+.getElementById("productsSection")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+renderProducts(productsData);
+
+updateCart();
+
+</script>
+
+</body>
+</html>
